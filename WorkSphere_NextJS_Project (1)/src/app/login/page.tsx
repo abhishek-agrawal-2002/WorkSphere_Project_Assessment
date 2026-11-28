@@ -1,0 +1,1 @@
+import LoginForm from "@/components/LoginForm";export default function LoginPage(){return <main className="card login"><p className="brand" style={{color:"#17243b"}}>WorkSphere</p><h1>Welcome back</h1><p className="muted">Sign in to your project workspace.</p><LoginForm/><p className="footer">Demo credentials are listed in README.md.</p></main>;}

@@ -1,0 +1,2 @@
+import {cookies} from "next/headers";import {redirect} from "next/navigation";import {readSession} from "@/lib/auth";import DashboardShell from "@/components/DashboardShell";import type {ReactNode} from "react";
+export default async function Layout({children}:{children:ReactNode}){const user=await readSession(cookies().get("worksphere_session")?.value);if(!user)redirect("/login");return <DashboardShell user={user}>{children}</DashboardShell>;}

@@ -1,0 +1,4 @@
+import {NextRequest,NextResponse} from "next/server";import {jwtVerify} from "jose";import {canAccess,type Role} from "@/lib/roles";
+const secret=new TextEncoder().encode(process.env.AUTH_SECRET||"development-only-secret-change-this-32chars");
+export async function middleware(req:NextRequest){const path=req.nextUrl.pathname;if(!["/admin","/owner","/manager","/member"].some(p=>path.startsWith(p)))return NextResponse.next();const token=req.cookies.get("worksphere_session")?.value;if(!token)return NextResponse.redirect(new URL("/login",req.url));try{const {payload}=await jwtVerify(token,secret);const role=payload.role as Role;if(!role||!canAccess(role,path))return NextResponse.redirect(new URL("/unauthorized",req.url));return NextResponse.next();}catch{return NextResponse.redirect(new URL("/login",req.url));}}
+export const config={matcher:["/admin/:path*","/owner/:path*","/manager/:path*","/member/:path*"]};

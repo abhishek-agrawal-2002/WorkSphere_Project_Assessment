@@ -1,0 +1,1 @@
+import Link from "next/link";export default function Unauthorized(){return <main className="card login"><h1>Access denied</h1><p>You do not have permission to view this page.</p><Link className="button" href="/login">Return to sign in</Link></main>;}
