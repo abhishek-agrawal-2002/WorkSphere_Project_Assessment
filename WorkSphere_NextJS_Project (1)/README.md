@@ -1,4 +1,5 @@
 # WorkSphere — Role-Based Project Workspace
+Live Demo: https://workspherenextjsproject.vercel.app/
 
 Responsive Next.js App Router demo for Platform Administrators, Organization Owners, Project Managers and Members.
 
